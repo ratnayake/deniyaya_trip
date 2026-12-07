@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deniyaya & Suriyakanda · 22–23 December</title>
+<meta name="description" content="Two-day road trip plan: Gampaha to Deniyaya, then over the Suriyakanda hills to Kalawana.">
+<meta name="theme-color" content="#1F3B2D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+Sinhala:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --tea:#1F3B2D;      /* deep estate green */
+    --leaf:#4F7D57;     /* tea leaf */
+    --mist:#E4EBE6;     /* hill mist */
+    --paper:#F7F9F7;    /* clean background */
+    --stone:#5F6B64;    /* secondary text */
+    --lantern:#E3A21A;  /* Poya lantern gold */
+    --water:#2F6F8F;    /* waterfall blue */
+    --ink:#17231C;
+    --radius-s:8px;
+    --radius-l:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+  body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
+  a{color:var(--tea)}
+  :focus-visible{outline:3px solid var(--lantern);outline-offset:2px;border-radius:4px}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--tea);color:#fff;overflow:hidden;position:relative}
+  .hero .wrap{padding-top:44px;padding-bottom:28px;position:relative;z-index:1}
+  .hero h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(2.6rem,9vw,4.6rem);line-height:.95;letter-spacing:-.02em;margin:0 0 14px;max-width:11ch}
+  .hero p{margin:0;color:#CFE0D4;max-width:46ch}
+  .facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0;padding:0;list-style:none;font-size:.95rem}
+  .facts b{color:#fff}
+  .facts li{color:#CFE0D4}
+  .road{display:block;width:100%;height:120px;margin-top:6px}
+  .road path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 10;opacity:.9}
+  .road .draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:drive 2.4s ease-out .3s forwards;stroke-width:4;opacity:1;stroke:var(--lantern)}
+  @keyframes drive{to{stroke-dashoffset:0}}
+  .road circle{fill:var(--lantern)}
+  .road text{fill:#CFE0D4;font:600 12px "Atkinson Hyperlegible",sans-serif}
+
+  /* ---------- day switcher ---------- */
+  .switch{position:sticky;top:0;z-index:1000;background:var(--paper);border-bottom:1px solid #D5DED8}
+  .switch .wrap{display:flex;gap:8px;padding-top:10px;padding-bottom:10px}
+  .switch button{flex:1;font:700 1rem "Atkinson Hyperlegible",sans-serif;padding:11px 10px;border-radius:999px;border:2px solid var(--tea);background:transparent;color:var(--tea);cursor:pointer}
+  .switch button[aria-selected="true"]{background:var(--tea);color:#fff}
+  .switch small{display:block;font-weight:400;font-size:.8rem;opacity:.85}
+
+  /* ---------- day ---------- */
+  .day{padding-top:26px;padding-bottom:10px}
+  .day[hidden]{display:none}
+  .day h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.1;margin:0 0 6px;letter-spacing:-.01em}
+  .day .lede{color:var(--stone);margin:0 0 16px;max-width:60ch}
+  .poya{display:flex;gap:10px;align-items:flex-start;background:#FCF3DD;border-left:4px solid var(--lantern);padding:12px 14px;border-radius:var(--radius-s);margin:0 0 18px;font-size:.95rem}
+  .map iframe{display:block;width:100%;height:100%;border:0}
+  .map{height:420px;border-radius:var(--radius-l);overflow:hidden;border:1px solid #CBD6CF;background:var(--mist)}
+  .maprow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:12px 0 26px}
+  .maprow p{margin:0;font-size:.85rem;color:var(--stone);flex:1 1 240px}
+  .nav{display:inline-flex;align-items:center;gap:8px;background:var(--lantern);color:var(--ink);font-weight:700;text-decoration:none;padding:13px 20px;border-radius:999px}
+  .nav:hover{background:#F0B53A}
+  .nav svg{width:18px;height:18px}
+
+  /* ---------- timeline ---------- */
+  .plan{list-style:none;margin:0;padding:0;position:relative}
+  .plan::before{content:"";position:absolute;left:83px;top:10px;bottom:10px;width:3px;background:repeating-linear-gradient(var(--leaf) 0 8px,transparent 8px 14px)}
+  .stop{display:grid;grid-template-columns:70px 28px 1fr;gap:0 0;padding:0 0 22px;position:relative}
+  .stop time{font-weight:700;font-size:.92rem;color:var(--tea);padding-top:3px;text-align:right;padding-right:8px;white-space:nowrap}
+  .dot{width:17px;height:17px;border-radius:50%;background:var(--paper);border:3px solid var(--leaf);margin:5px 0 0 5px;position:relative;z-index:1}
+  .stop.water .dot{border-color:var(--water)}
+  .stop.temple .dot{border-color:var(--lantern)}
+  .stop.stay .dot{background:var(--tea);border-color:var(--tea)}
+  .stop.drive .dot{width:11px;height:11px;margin:8px 0 0 8px;border-width:2px;border-color:var(--stone)}
+  .body h3{margin:0;font-size:1.08rem;line-height:1.3}
+  .body .si{display:block;font-family:"Noto Sans Sinhala",sans-serif;font-size:.88rem;color:var(--stone);font-weight:500}
+  .body p{margin:4px 0 0;color:#33433A;font-size:.96rem}
+  .tag{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--mist);color:var(--tea);margin-left:6px;vertical-align:2px}
+  .body a.pin{display:inline-block;margin-top:6px;font-size:.88rem;font-weight:700}
+
+  /* ---------- notes ---------- */
+  .notes{background:var(--mist);margin-top:20px;padding:34px 0 40px}
+  .notes h2{font-family:"Bricolage Grotesque",sans-serif;font-size:1.7rem;margin:0 0 16px}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+  .cols h3{margin:0 0 6px;font-size:1.02rem;color:var(--tea)}
+  .cols ul{margin:0;padding-left:18px}
+  .cols li{margin:0 0 6px;font-size:.95rem}
+  footer{padding:22px 0 34px;font-size:.85rem;color:var(--stone)}
+
+
+  @media (max-width:520px){
+    body{font-size:16px}
+    .plan::before{left:76px}
+    .stop{grid-template-columns:64px 28px 1fr}
+    .stop time{font-size:.82rem;padding-right:7px}
+    .map{height:360px}
+    .nav{width:100%;justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Deniyaya &amp; Suriyakanda</h1>
+    <p>Two days in the southern hills: down the expressway to Deniyaya's waterfalls, then on Poya day over the Suriyakanda range to Kalawana.</p>
+    <ul class="facts">
+      <li><b>Tue 22 – Wed 23 Dec 2026</b></li>
+      <li>Leave <b>8:00 AM</b> both days</li>
+      <li>Expressway exit: <b>Imaduwa</b></li>
+      <li>Nights: <b>Villa Deniyaya</b>, <b>Manana, Kalawana</b></li>
+    </ul>
+  </div>
+  <svg class="road" viewBox="0 0 860 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 96 H250 C300 96 300 70 340 70 C380 70 380 96 420 96 C460 96 460 56 500 56 C540 56 540 30 580 30 Q600 30 600 44 Q600 58 620 58 Q640 58 640 44 Q640 30 660 30 Q680 30 680 44 Q680 58 700 58 Q720 58 720 44 Q720 30 740 30 C800 30 800 80 860 80"/>
+    <path class="draw" d="M0 96 H250 C300 96 300 70 340 70 C380 70 380 96 420 96 C460 96 460 56 500 56 C540 56 540 30 580 30 Q600 30 600 44 Q600 58 620 58 Q640 58 640 44 Q640 30 660 30 Q680 30 680 44 Q680 58 700 58 Q720 58 720 44 Q720 30 740 30 C800 30 800 80 860 80"/>
+    <circle cx="20" cy="96" r="5"/><text x="20" y="116">Gampaha</text>
+    <circle cx="420" cy="96" r="5"/><text x="392" y="116">Deniyaya</text>
+    <circle cx="580" cy="30" r="5"/><text x="548" y="18">Suriyakanda</text>
+    <circle cx="840" cy="80" r="5"/><text x="780" y="106">Kalawana</text>
+  </svg>
+</header>
+
+<nav class="switch" aria-label="Choose day">
+  <div class="wrap" role="tablist">
+    <button role="tab" id="tab-1" aria-controls="day-1" aria-selected="true">Day 1<small>Tue 22 · to Deniyaya</small></button>
+    <button role="tab" id="tab-2" aria-controls="day-2" aria-selected="false" tabindex="-1">Day 2<small>Wed 23 · to Kalawana</small></button>
+  </div>
+</nav>
+
+<main>
+  <section class="day wrap" id="day-1" role="tabpanel" aria-labelledby="tab-1">
+    <h2>Gampaha to Deniyaya</h2>
+    <p class="lede">Outer Circular to Kottawa, the Southern Expressway to Imaduwa, then the A17 through Akuressa. Rock pools, a hilltop temple and two waterfalls on the way to the villa.</p>
+    <div class="map"><iframe id="map-1" title="Google Map of the Day 1 driving route" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+    <div class="maprow">
+      <p>The map shows the driving route through every stop. Use the button to start navigation on your phone.</p>
+      <a class="nav" id="go-1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z"/></svg>Navigate Day 1 in Google Maps</a>
+    </div>
+    <ol class="plan" id="plan-1"></ol>
+  </section>
+
+  <section class="day wrap" id="day-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+    <h2>Deniyaya to Kalawana</h2>
+    <p class="lede">The waterfall first, then Morningside and the aranya, which are only 3.5 km apart on Sooriyakanda Road. After that, down the 10 hairpin bends to Rakwana and the B181 to Kalawana.</p>
+    <div class="poya"><span aria-hidden="true">🏮</span><div><b>Unduvap Poya day.</b> Temples will be busy. At the aranya, keep it quiet and wear white or modest clothes. Expect more families on the roads.</div></div>
+    <div class="map"><iframe id="map-2" title="Google Map of the Day 2 driving route" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+    <div class="maprow">
+      <p>The map shows the driving route through every stop. Use the button to start navigation on your phone.</p>
+      <a class="nav" id="go-2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z"/></svg>Navigate Day 2 in Google Maps</a>
+    </div>
+    <ol class="plan" id="plan-2"></ol>
+  </section>
+</main>
+
+<section class="notes" aria-labelledby="notes-h">
+  <div class="wrap">
+    <h2 id="notes-h">Before you leave</h2>
+    <div class="cols">
+      <div>
+        <h3>Pack</h3>
+        <ul>
+          <li>Rain jackets and leech socks</li>
+          <li>Shoes with good grip for wet rocks</li>
+          <li>White clothes for Poya day</li>
+          <li>A change of clothes for the waterfalls</li>
+          <li>Cash for the toll and Patna</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Roads and timing</h3>
+        <ul>
+          <li>It gets dark around 6 PM. Avoid hill roads after dark.</li>
+          <li>Afternoon rain is common in late December. Stay out of the water once it rains.</li>
+          <li>Drive the hairpin bends slowly; there are buses, lorries and fog.</li>
+          <li>Fill up with fuel in Deniyaya on Day 1.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>If you're running late</h3>
+        <ul>
+          <li>Day 1: skip Patna Sliding Rock.</li>
+          <li>Day 2: cut Morningside short, or skip it if the track looks bad.</li>
+          <li>Check the Imaduwa route against Godagama in Google Maps before you set off.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  Places and tips come from Fantastic Travelers' Deniyaya and Suriyakanda guides. Times are estimates; check the route in Google Maps on the day.
+</footer>
+
+<script>
+const VILLA = "Villa Deniyaya, Viharahena Road, Deniyaya 81500";
+
+/* kind: water | temple | stay | drive | exit | view ; pin = [lat,lng,place_id] when it goes on the map */
+const DAYS = {
+  1: {
+    origin: {q:"Gampaha", id:"ChIJ2XIuomf74joRjo2cpFYsOpE"},
+    originPin: "7.0915358,79.9947762",
+    destination: {q:VILLA},
+    stops: [
+      {t:"8:00 AM", kind:"drive", name:"Leave Gampaha", text:"Outer Circular to Kottawa, then the Southern Expressway south. Have breakfast at home."},
+      {t:"10:15 AM", kind:"exit", name:"Imaduwa exit", text:"Leave the expressway onto the A17 towards Akuressa and Deniyaya.", pin:[6.0352441,80.3654301,"ChIJV2QUylVt4ToR9GrML4_6kUw"], wp:"Imaduwa Interchange"},
+      {t:"10:45 AM", kind:"drive", name:"Akuressa tea break", text:"Buy water and snacks here."},
+      {t:"11:30 AM", kind:"water", name:"Olu Dola, Hulandawa", si:"ඕලු දොළ", text:"Natural rock pools on the Nilwala. Narrow lane and a small bridge. Be careful if the water is high.", pin:[6.1873341,80.450723,"ChIJ7S-PFxZd4ToR4SmKKxVMMCI"], wp:"Olu Dola Hulandawa"},
+      {t:"12:30 PM", kind:"temple", name:"Getabaru Rajamaha Viharaya & Devalaya", si:"ගැටබරු රජමහා විහාරය", text:"Hilltop temple at Kotapola with views all around. Wear modest clothes.", pin:[6.2874246,80.539557,"ChIJf-l9o9JY4ToRdrazpyc5Tsw"], wp:"Gatabaruwa Raja Maha Viharaya"},
+      {t:"1:15 PM", kind:"drive", name:"Lunch in Deniyaya town", text:"Fill up with fuel for Day 2's hill roads."},
+      {t:"2:15 PM", kind:"water", name:"Hathmale Ella", si:"හත්මාලේ ඇල්ල", text:"A fall of about 45 m in seven steps on the Gin Ganga. Steep steps down. The current is strong, so don't swim.", pin:[6.3317663,80.5060735,"ChIJVVWVGc7h4zoR6va8DqVyBh0"], wp:"Sathmahal Ella"},
+      {t:"3:45 PM", kind:"water", name:"Patna Sliding Rock", si:"පැට්නා", opt:true, text:"Smooth rock slide on the Enasalwatta estate. The last 2 km is on foot or by jeep. Skip it if it has rained or you're late.", pin:[6.3753693,80.6029729,"ChIJT1YEuxHj4zoRpFCFR4cyHn0"], wp:"Patna Sliding Rock"},
+      {t:"5:15 PM", kind:"stay", name:"Check in at Villa Deniyaya", text:"Viharahena Road. Night 1. Arrive before dark.", pin:[6.3424606,80.5596169,null], pinQ:VILLA}
+    ]
+  },
+  2: {
+    origin: {q:VILLA},
+    originPin: "6.3424606,80.5596169",
+    destination: {q:"Kalawana", id:"ChIJe9ZapKfD4zoR2ryAUT2TwDQ"},
+    stops: [
+      {t:"8:00 AM", kind:"drive", name:"Leave Villa Deniyaya", text:"Breakfast at the villa first. Take the A17 up into the hills; it's about 1.5 hours to the waterfall."},
+      {t:"9:30 AM", kind:"water", name:"Bulutota Ella", si:"බුළුතොට ඇල්ල", text:"Small roadside fall on the Bulutota road, about 3 km from Suriyakanda town. A 30-minute stop. There's a deep pool at the base.", pin:[6.4450694,80.641192,"ChIJvcyvULT74zoRnSeQJSijLro"], wp:"Buluthota Ella"},
+      {t:"10:30 AM", kind:"view", name:"Morningside", si:"හිමිදිරි පෙදෙස", text:"Tea, forest and mist, about 7 km in on a rough track. Check the road and your vehicle's clearance first. Leave by about 12:30.", pin:[6.4401125,80.6166094,"ChIJIWk-xwTl4zoRXWs41t1P0n0"], wp:"Sooriyakanda Morning Side"},
+      {t:"12:45 PM", kind:"temple", name:"Suriyakanda Aranya & Mini World's End", si:"සූරියකන්ද ආරණ්‍යය", text:"Tall Buddha statue and views over Rakwana. Park at the aranya and walk up. Keep it quiet on Poya.", pin:[6.4539322,80.614067,"ChIJE1tWZCHl4zoRAnVf5Yfnnmk"], wp:"Mini World's End Sooriyakanda"},
+      {t:"1:30 PM", kind:"drive", name:"10 hairpin bends to Rakwana", text:"Drive slowly. Lunch and the Rakwana viewpoint in town."},
+      {t:"2:45 PM", kind:"drive", name:"Rakwana to Kalawana", text:"On the Kalawana–Depedene–Rakwana road (B181), about 2 hours."},
+      {t:"4:45 PM", kind:"stay", name:"Arrive in Manana, Kalawana", text:"Night 2. In Google Maps, change the last stop to your exact place.", pin:[6.5311241,80.3964946,"ChIJe9ZapKfD4zoR2ryAUT2TwDQ"]}
+    ]
+  }
+};
+
+const enc = encodeURIComponent;
+function placeUrl(s){
+  const q = s.pinQ || s.wp || s.name;
+  return "https://www.google.com/maps/search/?api=1&query=" + enc(q) + (s.pin && s.pin[2] ? "&query_place_id=" + s.pin[2] : "");
+}
+function dirUrl(d){
+  const wps = d.stops.filter(s => s.wp);
+  let u = "https://www.google.com/maps/dir/?api=1&travelmode=driving";
+  u += "&origin=" + enc(d.origin.q) + (d.origin.id ? "&origin_place_id=" + d.origin.id : "");
+  u += "&destination=" + enc(d.destination.q) + (d.destination.id ? "&destination_place_id=" + d.destination.id : "");
+  u += "&waypoints=" + enc(wps.map(s => s.wp).join("|"));
+  u += "&waypoint_place_ids=" + enc(wps.map(s => s.pin[2]).join("|"));
+  return u;
+}
+
+function buildDay(n){
+  const d = DAYS[n];
+  document.getElementById("go-" + n).href = dirUrl(d);
+  const ol = document.getElementById("plan-" + n);
+  let i = 0;
+  d.stops.forEach((s, k) => {
+    const li = document.createElement("li");
+    li.className = "stop " + s.kind;
+    /* letters match the A, B, C markers Google draws on the route */
+    if (k === 0) s.num = "A"; else if (s.pin) s.num = String.fromCharCode(66 + i++);
+    li.innerHTML =
+      `<time>${s.t}</time><span class="dot" aria-hidden="true"></span>
+       <div class="body">
+         <h3>${s.num ? s.num + ". " : ""}${s.name}${s.opt ? '<span class="tag">Optional</span>' : ""}${s.si ? `<span class="si" lang="si">${s.si}</span>` : ""}</h3>
+         <p>${s.text}</p>
+         ${s.pin ? `<a class="pin" href="${placeUrl(s)}" target="_blank" rel="noopener">Open in Google Maps</a>` : ""}
+       </div>`;
+    ol.appendChild(li);
+  });
+}
+
+function embedUrl(d){
+  const pts = [d.originPin].concat(d.stops.filter(s => s.pin).map(s => s.pin[0] + "," + s.pin[1]));
+  return "https://maps.google.com/maps?saddr=" + enc(pts[0]) + "&daddr=" + pts.slice(1).map(enc).join("+to:") + "&dirflg=d&output=embed";
+}
+function drawMap(n){
+  const f = document.getElementById("map-" + n);
+  if (!f.src) f.src = embedUrl(DAYS[n]);
+}
+
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function show(n){
+  tabs.forEach((t, i) => {
+    const on = i + 1 === n;
+    t.setAttribute("aria-selected", on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById("day-" + (i + 1)).hidden = !on;
+  });
+  drawMap(n);
+  history.replaceState(null, "", "#day-" + n);
+}
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => show(i + 1));
+  t.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      const n = e.key === "ArrowRight" ? (i + 1) % tabs.length : (i - 1 + tabs.length) % tabs.length;
+      tabs[n].focus(); show(n + 1);
+    }
+  });
+});
+
+buildDay(1); buildDay(2);
+show(location.hash === "#day-2" ? 2 : 1);
+</script>
+</body>
+</html>
