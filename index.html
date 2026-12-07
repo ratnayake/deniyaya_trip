@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deniyaya & Suriyakanda · 22–23 December</title>
+<title>Deniyaya & Suriyakanda · 23–24 December</title>
 <meta name="description" content="Two-day road trip plan: Gampaha to Deniyaya, then over the Suriyakanda hills to Kalawana.">
 <meta name="theme-color" content="#1F3B2D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -107,9 +107,9 @@
 <header class="hero">
   <div class="wrap">
     <h1>Deniyaya &amp; Suriyakanda</h1>
-    <p>Two days in the southern hills: down the expressway to Deniyaya's waterfalls, then on Poya day over the Suriyakanda range to Kalawana.</p>
+    <p>Two days in the southern hills: down the expressway on Poya day to Deniyaya's waterfalls, then over the Suriyakanda range to Kalawana.</p>
     <ul class="facts">
-      <li><b>Tue 22 – Wed 23 Dec 2026</b></li>
+      <li><b>Wed 23 – Thu 24 Dec 2026</b></li>
       <li>Leave <b>8:00 AM</b> both days</li>
       <li>Expressway exit: <b>Imaduwa</b></li>
       <li>Nights: <b>Villa Deniyaya</b>, <b>Manana, Kalawana</b></li>
@@ -127,8 +127,8 @@
 
 <nav class="switch" aria-label="Choose day">
   <div class="wrap" role="tablist">
-    <button role="tab" id="tab-1" aria-controls="day-1" aria-selected="true">Day 1<small>Tue 22 · to Deniyaya</small></button>
-    <button role="tab" id="tab-2" aria-controls="day-2" aria-selected="false" tabindex="-1">Day 2<small>Wed 23 · to Kalawana</small></button>
+    <button role="tab" id="tab-1" aria-controls="day-1" aria-selected="true">Day 1<small>Wed 23 · to Deniyaya</small></button>
+    <button role="tab" id="tab-2" aria-controls="day-2" aria-selected="false" tabindex="-1">Day 2<small>Thu 24 · to Kalawana</small></button>
   </div>
 </nav>
 
@@ -136,6 +136,7 @@
   <section class="day wrap" id="day-1" role="tabpanel" aria-labelledby="tab-1">
     <h2>Gampaha to Deniyaya</h2>
     <p class="lede">Outer Circular to Kottawa, the Southern Expressway to Imaduwa, then the A17 through Akuressa. Rock pools, a hilltop temple and two waterfalls on the way to the villa.</p>
+    <div class="poya"><span aria-hidden="true">🏮</span><div><b>Unduvap Poya day.</b> Temples will be busy and more families will be on the roads and at the waterfalls. Wear white or modest clothes at Getabaru.</div></div>
     <div class="map"><iframe id="map-1" title="Google Map of the Day 1 driving route" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
     <div class="maprow">
       <p>The map shows the driving route through every stop. Use the button to start navigation on your phone.</p>
@@ -147,7 +148,7 @@
   <section class="day wrap" id="day-2" role="tabpanel" aria-labelledby="tab-2" hidden>
     <h2>Deniyaya to Kalawana</h2>
     <p class="lede">The waterfall first, then Morningside and the aranya, which are only 3.5 km apart on Sooriyakanda Road. After that, down the 10 hairpin bends to Rakwana and the B181 to Kalawana.</p>
-    <div class="poya"><span aria-hidden="true">🏮</span><div><b>Unduvap Poya day.</b> Temples will be busy. At the aranya, keep it quiet and wear white or modest clothes. Expect more families on the roads.</div></div>
+    <div class="poya"><span aria-hidden="true">🎄</span><div><b>Christmas Eve.</b> Expect holiday traffic, especially in the afternoon. Try to leave Rakwana by 3 PM.</div></div>
     <div class="map"><iframe id="map-2" title="Google Map of the Day 2 driving route" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
     <div class="maprow">
       <p>The map shows the driving route through every stop. Use the button to start navigation on your phone.</p>
@@ -166,7 +167,7 @@
         <ul>
           <li>Rain jackets and leech socks</li>
           <li>Shoes with good grip for wet rocks</li>
-          <li>White clothes for Poya day</li>
+          <li>White clothes for Getabaru temple on Poya</li>
           <li>A change of clothes for the waterfalls</li>
           <li>Cash for the toll and Patna</li>
         </ul>
@@ -210,7 +211,7 @@ const DAYS = {
       {t:"10:15 AM", kind:"exit", name:"Imaduwa exit", text:"Leave the expressway onto the A17 towards Akuressa and Deniyaya.", pin:[6.0352441,80.3654301,"ChIJV2QUylVt4ToR9GrML4_6kUw"], wp:"Imaduwa Interchange"},
       {t:"10:45 AM", kind:"drive", name:"Akuressa tea break", text:"Buy water and snacks here."},
       {t:"11:30 AM", kind:"water", name:"Olu Dola, Hulandawa", si:"ඕලු දොළ", text:"Natural rock pools on the Nilwala. Narrow lane and a small bridge. Be careful if the water is high.", pin:[6.1873341,80.450723,"ChIJ7S-PFxZd4ToR4SmKKxVMMCI"], wp:"Olu Dola Hulandawa"},
-      {t:"12:30 PM", kind:"temple", name:"Getabaru Rajamaha Viharaya & Devalaya", si:"ගැටබරු රජමහා විහාරය", text:"Hilltop temple at Kotapola with views all around. Wear modest clothes.", pin:[6.2874246,80.539557,"ChIJf-l9o9JY4ToRdrazpyc5Tsw"], wp:"Gatabaruwa Raja Maha Viharaya"},
+      {t:"12:30 PM", kind:"temple", name:"Getabaru Rajamaha Viharaya & Devalaya", si:"ගැටබරු රජමහා විහාරය", text:"Hilltop temple at Kotapola with views all around. It will be busy on Poya and parking may be tight. Wear white or modest clothes.", pin:[6.2874246,80.539557,"ChIJf-l9o9JY4ToRdrazpyc5Tsw"], wp:"Gatabaruwa Raja Maha Viharaya"},
       {t:"1:15 PM", kind:"drive", name:"Lunch in Deniyaya town", text:"Fill up with fuel for Day 2's hill roads."},
       {t:"2:15 PM", kind:"water", name:"Hathmale Ella", si:"හත්මාලේ ඇල්ල", text:"A fall of about 45 m in seven steps on the Gin Ganga. Steep steps down. The current is strong, so don't swim.", pin:[6.3317663,80.5060735,"ChIJVVWVGc7h4zoR6va8DqVyBh0"], wp:"Sathmahal Ella"},
       {t:"3:45 PM", kind:"water", name:"Patna Sliding Rock", si:"පැට්නා", opt:true, text:"Smooth rock slide on the Enasalwatta estate. The last 2 km is on foot or by jeep. Skip it if it has rained or you're late.", pin:[6.3753693,80.6029729,"ChIJT1YEuxHj4zoRpFCFR4cyHn0"], wp:"Patna Sliding Rock"},
@@ -225,7 +226,7 @@ const DAYS = {
       {t:"8:00 AM", kind:"drive", name:"Leave Villa Deniyaya", text:"Breakfast at the villa first. Take the A17 up into the hills; it's about 1.5 hours to the waterfall."},
       {t:"9:30 AM", kind:"water", name:"Bulutota Ella", si:"බුළුතොට ඇල්ල", text:"Small roadside fall on the Bulutota road, about 3 km from Suriyakanda town. A 30-minute stop. There's a deep pool at the base.", pin:[6.4450694,80.641192,"ChIJvcyvULT74zoRnSeQJSijLro"], wp:"Buluthota Ella"},
       {t:"10:30 AM", kind:"view", name:"Morningside", si:"හිමිදිරි පෙදෙස", text:"Tea, forest and mist, about 7 km in on a rough track. Check the road and your vehicle's clearance first. Leave by about 12:30.", pin:[6.4401125,80.6166094,"ChIJIWk-xwTl4zoRXWs41t1P0n0"], wp:"Sooriyakanda Morning Side"},
-      {t:"12:45 PM", kind:"temple", name:"Suriyakanda Aranya & Mini World's End", si:"සූරියකන්ද ආරණ්‍යය", text:"Tall Buddha statue and views over Rakwana. Park at the aranya and walk up. Keep it quiet on Poya.", pin:[6.4539322,80.614067,"ChIJE1tWZCHl4zoRAnVf5Yfnnmk"], wp:"Mini World's End Sooriyakanda"},
+      {t:"12:45 PM", kind:"temple", name:"Suriyakanda Aranya & Mini World's End", si:"සූරියකන්ද ආරණ්‍යය", text:"Tall Buddha statue and views over Rakwana. Park at the aranya and walk up. Keep your voices down; monks live here.", pin:[6.4539322,80.614067,"ChIJE1tWZCHl4zoRAnVf5Yfnnmk"], wp:"Mini World's End Sooriyakanda"},
       {t:"1:30 PM", kind:"drive", name:"10 hairpin bends to Rakwana", text:"Drive slowly. Lunch and the Rakwana viewpoint in town."},
       {t:"2:45 PM", kind:"drive", name:"Rakwana to Kalawana", text:"On the Kalawana–Depedene–Rakwana road (B181), about 2 hours."},
       {t:"4:45 PM", kind:"stay", name:"Arrive in Manana, Kalawana", text:"Night 2. In Google Maps, change the last stop to your exact place.", pin:[6.5311241,80.3964946,"ChIJe9ZapKfD4zoR2ryAUT2TwDQ"]}
