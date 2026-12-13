@@ -58,6 +58,10 @@
   .day h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.1;margin:0 0 6px;letter-spacing:-.01em}
   .day .lede{color:var(--stone);margin:0 0 16px;max-width:60ch}
   .poya{display:flex;gap:10px;align-items:flex-start;background:#FCF3DD;border-left:4px solid var(--lantern);padding:12px 14px;border-radius:var(--radius-s);margin:0 0 18px;font-size:.95rem}
+  .weather{display:flex;gap:8px;margin:0 0 6px}
+  .weather button{flex:1;font:700 .95rem "Atkinson Hyperlegible",sans-serif;padding:10px 8px;border-radius:var(--radius-s);border:2px solid var(--water);background:#fff;color:var(--water);cursor:pointer}
+  .weather button[aria-checked="true"]{background:var(--water);color:#fff}
+  .wnote{margin:0 0 14px;font-size:.88rem;color:var(--stone)}
   .map iframe{display:block;width:100%;height:100%;border:0}
   .map{height:420px;border-radius:var(--radius-l);overflow:hidden;border:1px solid #CBD6CF;background:var(--mist)}
   .maprow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:12px 0 26px}
@@ -111,7 +115,7 @@
     <ul class="facts">
       <li><b>Wed 23 – Thu 24 Dec 2026</b></li>
       <li>Leave <b>8:00 AM</b> both days</li>
-      <li>Expressway exit: <b>Imaduwa</b></li>
+      <li>Expressway exit: <b>Welipenna</b></li>
       <li>Nights: <b>Villa Deniyaya</b>, <b>Manana, Kalawana</b></li>
     </ul>
   </div>
@@ -135,8 +139,13 @@
 <main>
   <section class="day wrap" id="day-1" role="tabpanel" aria-labelledby="tab-1">
     <h2>Gampaha to Deniyaya</h2>
-    <p class="lede">Outer Circular to Kottawa, the Southern Expressway to Imaduwa, then the A17 through Akuressa. Rock pools, a hilltop temple and two waterfalls on the way to the villa.</p>
+    <p class="lede">The Southern Expressway to Welipenna, then the B363 through Mathugama, Neluwa and Morawaka, and the A17 to Deniyaya. A swim at Neluwa Dooli Ella, the hilltop temple at Kotapola, and one more stop that depends on the weather.</p>
     <div class="poya"><span aria-hidden="true">🏮</span><div><b>Unduvap Poya day.</b> Temples will be busy and more families will be on the roads and at the waterfalls. Wear white or modest clothes at Getabaru.</div></div>
+    <div class="weather" role="radiogroup" aria-label="Afternoon plan">
+      <button type="button" role="radio" aria-checked="true" data-v="dry"><span aria-hidden="true">☀️</span> Dry: Patna Sliding Rock</button>
+      <button type="button" role="radio" aria-checked="false" data-v="rain"><span aria-hidden="true">🌧️</span> Rain: Sathmahal Ella</button>
+    </div>
+    <p class="wnote">Decide at Getabaru around 2 PM. If it has rained, Patna's rock is too slippery, so go to Sathmahal Ella instead.</p>
     <div class="map"><iframe id="map-1" title="Google Map of the Day 1 driving route" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
     <div class="maprow">
       <p>The map shows the driving route through every stop. Use the button to start navigation on your phone.</p>
@@ -169,7 +178,8 @@
           <li>Shoes with good grip for wet rocks</li>
           <li>White clothes for Getabaru temple on Poya</li>
           <li>A change of clothes for the waterfalls</li>
-          <li>Cash for the toll and Patna</li>
+          <li>Cash for the toll, Dooli Ella tickets and the Patna jeep</li>
+          <li>Lunch packets from Mathugama for a picnic at Dooli Ella</li>
         </ul>
       </div>
       <div>
@@ -178,15 +188,15 @@
           <li>It gets dark around 6 PM. Avoid hill roads after dark.</li>
           <li>Afternoon rain is common in late December. Stay out of the water once it rains.</li>
           <li>Drive the hairpin bends slowly; there are buses, lorries and fog.</li>
-          <li>Fill up with fuel in Deniyaya on Day 1.</li>
+          <li>Fill up with fuel in Mathugama on Day 1; there are few stations on the B363.</li>
         </ul>
       </div>
       <div>
         <h3>If you're running late</h3>
         <ul>
-          <li>Day 1: skip Patna Sliding Rock.</li>
+          <li>Day 1: if you leave Getabaru after 2:45 PM, go straight to the villa.</li>
           <li>Day 2: cut Morningside short, or skip it if the track looks bad.</li>
-          <li>Check the Imaduwa route against Godagama in Google Maps before you set off.</li>
+          <li>The B363 after Welipenna is a smaller hill road. Drive it in daylight, and check for flood or landslide closures the day before.</li>
         </ul>
       </div>
     </div>
@@ -199,28 +209,34 @@
 
 <script>
 const VILLA = "Villa Deniyaya, Viharahena Road, Deniyaya 81500";
+const VILLA_LL = "6.3558441,80.5672096"; /* exact pin from the booking link */
 
 /* kind: water | temple | stay | drive | exit | view ; pin = [lat,lng,place_id] when it goes on the map */
 const DAYS = {
   1: {
     origin: {q:"Gampaha", id:"ChIJ2XIuomf74joRjo2cpFYsOpE"},
     originPin: "7.0915358,79.9947762",
-    destination: {q:VILLA},
-    stops: [
+    destination: {q:VILLA_LL},
+    common: [
       {t:"8:00 AM", kind:"drive", name:"Leave Gampaha", text:"Outer Circular to Kottawa, then the Southern Expressway south. Have breakfast at home."},
-      {t:"10:15 AM", kind:"exit", name:"Imaduwa exit", text:"Leave the expressway onto the A17 towards Akuressa and Deniyaya.", pin:[6.0352441,80.3654301,"ChIJV2QUylVt4ToR9GrML4_6kUw"], wp:"Imaduwa Interchange"},
-      {t:"10:45 AM", kind:"drive", name:"Akuressa tea break", text:"Buy water and snacks here."},
-      {t:"11:30 AM", kind:"water", name:"Olu Dola, Hulandawa", si:"ඕලු දොළ", text:"Natural rock pools on the Nilwala. Narrow lane and a small bridge. Be careful if the water is high.", pin:[6.1873341,80.450723,"ChIJ7S-PFxZd4ToR4SmKKxVMMCI"], wp:"Olu Dola Hulandawa"},
-      {t:"12:30 PM", kind:"temple", name:"Getabaru Rajamaha Viharaya & Devalaya", si:"ගැටබරු රජමහා විහාරය", text:"Hilltop temple at Kotapola with views all around. It will be busy on Poya and parking may be tight. Wear white or modest clothes.", pin:[6.2874246,80.539557,"ChIJf-l9o9JY4ToRdrazpyc5Tsw"], wp:"Gatabaruwa Raja Maha Viharaya"},
-      {t:"1:15 PM", kind:"drive", name:"Lunch in Deniyaya town", text:"Fill up with fuel for Day 2's hill roads."},
-      {t:"2:15 PM", kind:"water", name:"Hathmale Ella", si:"හත්මාලේ ඇල්ල", text:"A fall of about 45 m in seven steps on the Gin Ganga. Steep steps down. The current is strong, so don't swim.", pin:[6.3317663,80.5060735,"ChIJVVWVGc7h4zoR6va8DqVyBh0"], wp:"Sathmahal Ella"},
-      {t:"3:45 PM", kind:"water", name:"Patna Sliding Rock", si:"පැට්නා", opt:true, text:"Smooth rock slide on the Enasalwatta estate. The last 2 km is on foot or by jeep. Skip it if it has rained or you're late.", pin:[6.3753693,80.6029729,"ChIJT1YEuxHj4zoRpFCFR4cyHn0"], wp:"Patna Sliding Rock"},
-      {t:"5:15 PM", kind:"stay", name:"Check in at Villa Deniyaya", text:"Viharahena Road. Night 1. Arrive before dark.", pin:[6.3424606,80.5596169,null], pinQ:VILLA}
-    ]
+      {t:"9:15 AM", kind:"drive", name:"Welipenna exit, then Mathugama", text:"Leave at the B157 exit towards Mathugama. Buy lunch packets, water and fuel in Mathugama, then take the B363 towards Neluwa."},
+      {t:"11:00 AM", kind:"water", name:"Neluwa Dooli Ella", si:"නෙලුව දූලි ඇල්ල", text:"Three falls with a natural pool and two shaded bathing pools. Swim, then have a picnic lunch. Open 8 AM–6 PM, cash only, toilets on site. Watch for leeches. Leave by 12:15.", pin:[6.3912983,80.3922753,"ChIJSTeraJfe4zoRBbSK8FO4kWE"], wp:"Neluwa Dooli Ella"},
+      {t:"1:30 PM", kind:"temple", name:"Getabaru Rajamaha Viharaya & Devalaya", si:"ගැටබරු රජමහා විහාරය", text:"Hilltop temple at Kotapola, 1 hr 14 min from Neluwa. Busy on Poya and parking may be tight; wear white or modest clothes. Decide here on the afternoon plan.", pin:[6.2874246,80.539557,"ChIJf-l9o9JY4ToRdrazpyc5Tsw"], wp:"Gatabaruwa Raja Maha Viharaya"}
+    ],
+    variants: {
+      dry: [
+        {t:"3:10 PM", kind:"water", name:"Patna Sliding Rock", si:"පැට්නා", text:"1 hr 3 min from Getabaru. Slide down a smooth rock into a natural pool on the Enasalwatta estate. The last 2 km is on foot or by jeep, cash only. Leave by 4:15.", pin:[6.3753693,80.6029729,"ChIJT1YEuxHj4zoRpFCFR4cyHn0"], wp:"Patna Sliding Rock"},
+        {t:"4:50 PM", kind:"stay", name:"Check in at Villa Deniyaya", text:"34 min from Patna. Night 1, over an hour before dark.", pin:[6.3558441,80.5672096,null], pinQ:VILLA}
+      ],
+      rain: [
+        {t:"2:55 PM", kind:"water", name:"Sathmahal Ella", si:"සත්මහල් ඇල්ල", text:"49 min from Getabaru. A fall of about 45 m in seven steps, even bigger after rain. About 100 m of steep steps down. Don't swim. Leave by 3:45.", pin:[6.3317663,80.5060735,"ChIJVVWVGc7h4zoR6va8DqVyBh0"], wp:"Sathmahal Ella"},
+        {t:"4:10 PM", kind:"stay", name:"Check in at Villa Deniyaya", text:"25 min from Sathmahal Ella. Night 1.", pin:[6.3558441,80.5672096,null], pinQ:VILLA}
+      ]
+    }
   },
   2: {
-    origin: {q:VILLA},
-    originPin: "6.3424606,80.5596169",
+    origin: {q:VILLA_LL},
+    originPin: VILLA_LL,
     destination: {q:"Kalawana", id:"ChIJe9ZapKfD4zoR2ryAUT2TwDQ"},
     stops: [
       {t:"8:00 AM", kind:"drive", name:"Leave Villa Deniyaya", text:"Breakfast at the villa first. Take the A17 up into the hills; it's about 1.5 hours to the waterfall."},
@@ -249,10 +265,17 @@ function dirUrl(d){
   return u;
 }
 
+let weather = "dry";
+function stopsOf(n){
+  const d = DAYS[n];
+  return d.common ? d.common.concat(d.variants[weather]) : d.stops;
+}
 function buildDay(n){
   const d = DAYS[n];
+  d.stops = stopsOf(n);
   document.getElementById("go-" + n).href = dirUrl(d);
   const ol = document.getElementById("plan-" + n);
+  ol.innerHTML = "";
   let i = 0;
   d.stops.forEach((s, k) => {
     const li = document.createElement("li");
@@ -276,8 +299,18 @@ function embedUrl(d){
 }
 function drawMap(n){
   const f = document.getElementById("map-" + n);
-  if (!f.src) f.src = embedUrl(DAYS[n]);
+  const u = embedUrl(DAYS[n]);
+  if (f.getAttribute("src") !== u) f.src = u;
 }
+
+const wbtns = [...document.querySelectorAll(".weather button")];
+function setWeather(v){
+  weather = v;
+  wbtns.forEach(b => b.setAttribute("aria-checked", b.dataset.v === v));
+  buildDay(1);
+  drawMap(1);
+}
+wbtns.forEach(b => b.addEventListener("click", () => setWeather(b.dataset.v)));
 
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 function show(n){
